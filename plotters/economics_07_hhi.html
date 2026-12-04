@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Economics formula 07: Herfindahl–Hirschman Index (market concentration)</title><style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1c2733;--mut:#5d6b78;--line:#d9e0e6;--c1:#0e7c86;--c2:#e67e22;--red:#d0392b;--blue:#2f7fc1;--grn:#1e8449;--grid:#e3e8ec;--axis:#8a96a2}
+@media (prefers-color-scheme:dark){:root{--bg:#12171c;--card:#1b232b;--ink:#e6ecf1;--mut:#9aa8b5;--line:#2f3b46;--c1:#3cc4cf;--c2:#f39c4a;--red:#ff7b6b;--blue:#6db3f2;--grn:#5dd39e;--grid:#2a343e;--axis:#7f8c99}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:14px 16px 28px}
+h1{font-size:1.35rem;margin:6px 0 2px}.sub{color:var(--mut);margin:0 0 12px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{padding:0;height:34px;accent-color:var(--c1)}input[type=checkbox]{width:auto}
+input:focus,select:focus{outline:2px solid #4b8bbe;outline-offset:1px}
+button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer}
+button.go{background:#14284b;color:#fff;border-color:transparent;font-weight:600}
+@media (prefers-color-scheme:dark){button.go{background:#3b6ea5}}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{padding:10px 4px;font-weight:600;font-size:.88rem}.seg button[aria-pressed=true]{background:#14284b;color:#fff;border-color:transparent}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{background:#3b6ea5}}
+.unit{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.9rem;color:var(--mut)}.unit button{padding:6px 12px}.unit button[aria-pressed=true]{background:var(--c1);color:#fff;border-color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.grid label,.lab{font-size:.78rem;color:var(--mut);display:block;margin-bottom:2px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.chips button{padding:5px 9px;font-size:.84rem}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:.92rem;cursor:pointer}.chk b{display:inline-block;width:12px;height:12px;border-radius:50%}
+canvas{width:100%;display:block;border-radius:8px;background:var(--card);touch-action:none}canvas.noTouch{touch-action:pan-y}
+h2{font-size:1.02rem;margin:0 0 8px}h3{font-size:.95rem;margin:10px 0 4px;color:var(--mut)}
+.words{background:rgba(75,139,190,.12);border-radius:8px;padding:7px 10px;margin:8px 0 2px;font-size:.92rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left}th{background:var(--bg);color:var(--mut);font-weight:600}
+td.n{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace}
+.res{margin:8px 0;padding:10px 12px;border-radius:8px;background:var(--bg);border-left:4px solid var(--c1);overflow-wrap:anywhere}.res.warn{border-left-color:var(--c2)}.res.good{border-left-color:var(--grn)}
+.steps{margin:0;padding-left:20px}.steps li{margin:6px 0;overflow-wrap:anywhere}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace}.note{color:var(--mut);font-size:.85rem}
+.msg{color:var(--red);min-height:1.2em;margin:6px 0 0;font-size:.95rem}
+.hint{color:var(--mut);font-size:.82rem;margin:6px 0 0}
+.s{color:var(--red);font-weight:600}.c{color:var(--blue);font-weight:600}.t{color:var(--grn);font-weight:600}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.big div{background:var(--bg);border-radius:8px;padding:6px 8px;font-size:.9rem}.big b{display:block;font-size:1.02rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+@media (min-width:760px){.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .card{margin-bottom:0}}
+
+.crumb{color:var(--mut);font-size:.82rem;margin:2px 0 0}
+.fbox{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c1);border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:1.02rem;line-height:1.7}
+.fbox sub,.fbox sup{font-size:.7em}
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:6px}.flds.one{grid-template-columns:1fr}
+.fld label{font-size:.8rem;color:var(--mut);display:block;margin-bottom:2px}
+.fld .in{display:grid;grid-template-columns:1fr 92px;gap:6px;align-items:center}.fld .in.txt{grid-template-columns:1fr}
+.fld input[type=number]{padding:7px 8px}
+.charts{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:6px}
+@media (min-width:800px){.charts{grid-template-columns:1fr 1fr}}
+.cc{padding:8px;margin-bottom:0}
+.tw{overflow-x:auto}
+.info p{margin:8px 0}.info .ex{background:rgba(30,132,73,.1);border-left:4px solid var(--grn);border-radius:6px;padding:8px 12px}.info .wo{background:rgba(230,126,34,.12);border-left:4px solid var(--c2);border-radius:6px;padding:8px 12px}
+.info b.k{color:var(--c1)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px}.kv div{background:var(--bg);border-radius:8px;padding:6px 10px;font-size:.84rem;color:var(--mut)}.kv b{display:block;color:var(--ink);font-size:1.08rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style></head><body><main><p class="crumb" id="crumb"></p><h1 id="h1"></h1><div class="fbox" id="fbox"></div><div class="card"><h2>Try your own numbers</h2><div class="flds" id="flds"></div><div class="row"><button class="go" id="reset">Reset to the example</button></div><div class="msg" id="msg"></div></div><div id="res"></div><div class="charts"><div class="card cc"><canvas id="c1"></canvas></div><div class="card cc"><canvas id="c2"></canvas></div></div><p class="hint" id="cap"></p><div id="work"></div><div class="card info" id="info"></div><p class="note">This page is educational. The numbers are illustrative and the formulas are simplified; real economic analysis uses more data and more careful methods. It is not financial or investment advice.</p></main><script>function $(i){return document.getElementById(i);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#888";}
+var TAU=Math.PI*2;
+function N(v,d){if(!isFinite(v))return "—";d=d===undefined?2:d;if(Math.abs(v)<Math.pow(10,-d)/2)v=0;return v.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:0}).replace(/^-/,"−");}
+function F(v,d){if(!isFinite(v))return "—";return v.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});}
+function sg(v,d){return (v>=0?"+":"−")+N(Math.abs(v),d);}
+function Err(m){this.message=m;}
+function need(c,m){if(!c)throw new Err(m);}
+function fitCv(cv,h){var dpr=Math.min(window.devicePixelRatio||1,3),w=cv.clientWidth||300;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.height=h+"px";var x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);return {x:x,w:w,h:h};}
+function nice(lo,hi,n){n=n||5;var sp=hi-lo;if(!(sp>0))return [lo];var st=Math.pow(10,Math.floor(Math.log10(sp/n))),m=sp/n/st;st*=m<1.5?1:m<3.5?2:m<7.5?5:10;var a=Math.ceil(lo/st-1e-9),o=[],k;for(k=a;k*st<=hi+st*1e-9;k++)o.push(Math.round(k*st*1e10)/1e10);return o;}
+function tkl(v){var a=Math.abs(v);if(a>=1e6)return N(v/1e6,2)+"M";if(a>=1e4)return N(v/1e3,1)+"k";return N(Math.round(v*1e6)/1e6,4);}
+/* ---- line / area chart ---- */
+function chart(cv,o){var w=cv.clientWidth||320,h=o.h||Math.min(320,Math.max(230,w*.75)),c=fitCv(cv,h),x=c.x,L=o.L||54,R=14,T=o.title?32:12,B=o.xl?44:30,pw=w-L-R,ph=h-T-B,xd=o.x,yd=o.y,ink=css("--ink"),mut=css("--mut");
+ if(xd[1]<=xd[0])xd=[xd[0],xd[0]+1];if(yd[1]<=yd[0])yd=[yd[0],yd[0]+1];
+ var X=function(v){return L+(v-xd[0])/(xd[1]-xd[0])*pw;},Y=function(v){return T+ph-(v-yd[0])/(yd[1]-yd[0])*ph;};
+ x.lineJoin="round";x.lineCap="round";x.font="11.5px system-ui";x.fillStyle=ink;
+ if(o.title){x.font="600 13px system-ui";x.textAlign="center";x.textBaseline="middle";x.fillText(o.title,L+pw/2,15);}
+ var xt=o.xt||nice(xd[0],xd[1],Math.max(3,Math.floor(pw/70))),yt=o.yt||nice(yd[0],yd[1],Math.max(3,Math.floor(ph/42)));
+ x.strokeStyle=css("--grid");x.lineWidth=1;x.beginPath();xt.forEach(function(v){x.moveTo(X(v),T);x.lineTo(X(v),T+ph);});yt.forEach(function(v){x.moveTo(L,Y(v));x.lineTo(L+pw,Y(v));});x.stroke();
+ x.strokeStyle=css("--axis");x.lineWidth=1.5;x.beginPath();x.moveTo(L,T);x.lineTo(L,T+ph);x.lineTo(L+pw,T+ph);x.stroke();
+ x.fillStyle=mut;x.font="11px system-ui";x.textAlign="center";x.textBaseline="top";xt.forEach(function(v){x.fillText((o.xf||tkl)(v),X(v),T+ph+5);});x.textAlign="right";x.textBaseline="middle";yt.forEach(function(v){x.fillText((o.yf||tkl)(v),L-6,Y(v));});
+ x.fillStyle=ink;x.font="12px system-ui";if(o.xl){x.textAlign="center";x.textBaseline="bottom";x.fillText(o.xl,L+pw/2,h-3);}if(o.yl){x.save();x.translate(13,T+ph/2);x.rotate(-Math.PI/2);x.textAlign="center";x.textBaseline="middle";x.fillText(o.yl,0,0);x.restore();}
+ var ch={x:x,X:X,Y:Y,L:L,T:T,pw:pw,ph:ph,w:w,h:h,xd:xd,yd:yd};
+ function clip(f){x.save();x.beginPath();x.rect(L,T,pw,ph);x.clip();f();x.restore();}
+ ch.line=function(pts,col,lw,dash){clip(function(){x.strokeStyle=col;x.lineWidth=lw||2.6;x.setLineDash(dash||[]);x.beginPath();var st=false;pts.forEach(function(p){if(p===null||!isFinite(p[0])||!isFinite(p[1])){st=false;return;}if(!st){x.moveTo(X(p[0]),Y(p[1]));st=true;}else x.lineTo(X(p[0]),Y(p[1]));});x.stroke();x.setLineDash([]);});};
+ ch.fn=function(f,a,b,col,lw,dash,n){var p=[],i;n=n||200;for(i=0;i<=n;i++){var t=a+(b-a)*i/n;p.push([t,f(t)]);}ch.line(p,col,lw,dash);};
+ ch.fill=function(pts,col,al){clip(function(){x.globalAlpha=al===undefined?.3:al;x.fillStyle=col;x.beginPath();pts.forEach(function(p,i){if(i)x.lineTo(X(p[0]),Y(p[1]));else x.moveTo(X(p[0]),Y(p[1]));});x.closePath();x.fill();x.globalAlpha=1;});};
+ ch.seg=function(a,b,c,d,col,dash,lw){clip(function(){x.strokeStyle=col;x.lineWidth=lw||1.4;x.setLineDash(dash||[]);x.beginPath();x.moveTo(X(a),Y(b));x.lineTo(X(c),Y(d));x.stroke();x.setLineDash([]);});};
+ ch.dot=function(a,b,col,r){x.beginPath();x.arc(X(a),Y(b),r||5.5,0,TAU);x.fillStyle=col;x.fill();x.strokeStyle=css("--card");x.lineWidth=2;x.stroke();};
+ ch.txt=function(a,b,s,col,al,dx,dy,bold,nh){x.font=(bold?"600 ":"")+"12px system-ui";x.textAlign=al||"left";x.textBaseline="middle";var lines=String(s).split("\n");lines.forEach(function(t,i){var px=X(a)+(dx||0),py=Y(b)+(dy||0)+i*14;if(!nh){x.lineWidth=4;x.strokeStyle=css("--card");x.strokeText(t,px,py);}x.fillStyle=col||ink;x.fillText(t,px,py);});};
+ ch.legend=function(items,pos){x.font="11.5px system-ui";var yy=T+10,xx=pos==="r"?L+pw-6:L+10;items.forEach(function(it,i){var tw=x.measureText(it[1]).width,sx=pos==="r"?xx-tw-24:xx;x.strokeStyle=it[0];x.lineWidth=3;x.setLineDash(it[2]||[]);x.beginPath();x.moveTo(sx,yy+i*16);x.lineTo(sx+16,yy+i*16);x.stroke();x.setLineDash([]);x.fillStyle=ink;x.textAlign="left";x.textBaseline="middle";x.fillText(it[1],sx+21,yy+i*16);});};
+ return ch;}
+/* ---- bar chart: items {i,v,b,c,t,w} ---- */
+function bars(cv,o){var w=cv.clientWidth||320,h=o.h||Math.min(320,Math.max(230,w*.75)),n=o.cats.length,lo=0,hi=0,c;o.items.forEach(function(it){var b=it.b||0;lo=Math.min(lo,b,b+it.v);hi=Math.max(hi,b,b+it.v);});
+ var sp=(hi-lo)||1;if(o.y){lo=o.y[0];hi=o.y[1];}else{hi+=sp*.14;if(lo<0)lo-=sp*.12;}
+ var nl=o.cats.reduce(function(m,s){return Math.max(m,String(s).split("\n").length);},1),
+ ch=chart(cv,{title:o.title,yl:o.yl,x:[-.5,n-.5],y:[lo,hi],xt:[],h:h+(nl-1)*12,yf:o.yf,L:o.L});var x=ch.x,ink=css("--ink");
+ ch.x.fillStyle=css("--ink");
+ o.items.forEach(function(it){var wd=(it.w||.62),b=it.b||0,x0=ch.X(it.i-wd/2),x1=ch.X(it.i+wd/2),y0=ch.Y(b),y1=ch.Y(b+it.v);x.fillStyle=it.c;x.fillRect(x0,Math.min(y0,y1),x1-x0,Math.max(1,Math.abs(y1-y0)));
+  if(it.t!==undefined&&it.t!==""){x.font="600 12px system-ui";x.textAlign="center";x.textBaseline=it.v>=0?"bottom":"top";x.lineWidth=4;x.strokeStyle=css("--card");var ty=it.v>=0?Math.min(y0,y1)-3:Math.max(y0,y1)+3;x.strokeText(it.t,(x0+x1)/2,ty);x.fillStyle=it.tc||ink;x.fillText(it.t,(x0+x1)/2,ty);}});
+ if(lo<0){ch.seg(-.5,0,n-.5,0,css("--axis"),null,1.5);}
+ x.fillStyle=css("--ink");x.font="12px system-ui";x.textAlign="center";x.textBaseline="top";o.cats.forEach(function(s,i){String(s).split("\n").forEach(function(t,k){x.fillText(t,ch.X(i),ch.T+ch.ph+6+k*13);});});
+ if(o.legend)ch.legend(o.legend,o.lpos);
+ return ch;}
+/* ---- page builder ---- */
+var VAL={},LAST=null;
+function build(){document.title="Economics formula "+CFG.no+": "+CFG.title;$("h1").textContent=CFG.title;$("crumb").textContent="Economics formula "+CFG.no+" of 20 · "+CFG.sec;$("fbox").innerHTML=CFG.formula;
+ var h="";CFG.f.forEach(function(f){h+='<div class="fld" style="'+(f.wide?"grid-column:1/-1":"")+'"><label for="f_'+f.id+'">'+f.l+'</label>';if(f.t==="text")h+='<div class="in txt"><input id="f_'+f.id+'" value="'+esc(f.v)+'" autocomplete="off"></div>';else h+='<div class="in"><input type="range" id="r_'+f.id+'" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" value="'+f.v+'" aria-label="'+esc(f.l)+' slider"><input type="number" inputmode="decimal" id="f_'+f.id+'" step="any" value="'+f.v+'"></div>';h+="</div>";});
+ $("flds").innerHTML=h;
+ CFG.f.forEach(function(f){var n=$("f_"+f.id),r=$("r_"+f.id);if(r)r.oninput=function(){n.value=r.value;go();};n.oninput=function(){if(r&&n.value!==""&&isFinite(+n.value))r.value=n.value;go();};});
+ var info=CFG.info;$("info").innerHTML='<h2>What it means</h2><p><b class="k">In plain words.</b> '+info[0]+'</p><p><b class="k">Why it matters.</b> '+info[1]+'</p><p><b class="k">Real-life applications.</b> '+info[2]+'</p><p class="ex"><b>Worked example.</b> '+info[3]+'</p><p class="wo"><b>Watch out.</b> '+info[4]+"</p>";
+ $("cap").textContent=CFG.cap||"";$("reset").onclick=function(){CFG.f.forEach(function(f){$("f_"+f.id).value=f.v;var r=$("r_"+f.id);if(r)r.value=f.v;});go();};}
+function read(){var v={};CFG.f.forEach(function(f){var t=$("f_"+f.id).value;if(f.t==="text"){v[f.id]=t;return;}if(t.trim()===""||!isFinite(+t))throw new Err("Please enter a number for: "+f.l.replace(/<[^>]*>/g,""));v[f.id]=+t;});return v;}
+function go(){var m=$("msg");m.textContent="";try{var v=read(),r=CFG.run(v);LAST=r;$("res").innerHTML='<div class="card"><h2>Result</h2>'+(r.kv?'<div class="kv">'+r.kv.map(function(k){return "<div>"+k[0]+"<b>"+k[1]+"</b></div>";}).join("")+"</div>":"")+(r.res?r.res.map(function(l){return '<div class="res good">'+l+"</div>";}).join(""):"")+(r.warn?r.warn.map(function(l){return '<div class="res warn">'+l+"</div>";}).join(""):"")+"</div>";
+  $("work").innerHTML=r.work?'<div class="card"><h2>Step by step</h2><div class="words">'+r.work.join("<br>")+"</div>"+(r.table||"")+"</div>":"";draw();}catch(e){if(e instanceof Err){m.textContent=e.message;$("res").innerHTML="";$("work").innerHTML="";LAST=null;clearCv();}else throw e;}}
+function clearCv(){["c1","c2"].forEach(function(i){var c=$(i);c.getContext("2d").clearRect(0,0,c.width,c.height);});}
+function draw(){if(!LAST)return;LAST.charts[0]($("c1"));LAST.charts[1]($("c2"));}
+window.addEventListener("resize",function(){draw();});
+function table(head,rows){var h='<div class="tw"><table><tr>'+head.map(function(t){return "<th>"+t+"</th>";}).join("")+"</tr>";rows.forEach(function(r){h+="<tr>"+r.map(function(c){return '<td class="n">'+c+"</td>";}).join("")+"</tr>";});return h+"</table></div>";}
+function nums(s,name){var a=String(s).split(/[\s,;]+/).filter(function(t){return t!=="";}).map(function(t){if(!/^-?(\d+\.?\d*|\.\d+)(e-?\d+)?$/i.test(t))throw new Err(name+": '"+t+"' is not a number.");return +t;});return a;}
+
+var CFG={no:"07",title:"Herfindahl–Hirschman Index (market concentration)",sec:"Markets, prices and firms",formula:"HHI = s<sub>1</sub>² + s<sub>2</sub>² + … + s<sub>n</sub>² &nbsp;&nbsp; (market shares s in percent, 0 to 10,000)<br>Effect of a merger: ΔHHI = 2 × s<sub>A</sub> × s<sub>B</sub>",
+cap:"Left: market shares before and after the two chosen firms merge. Right: the HHI on its scale from 0 to 10,000, with the 1,800 'highly concentrated' line used in the guide.",
+f:[{id:"s",l:"Market shares of each firm in % (separated by commas)",v:"40, 30, 20, 10",t:"text",wide:true},{id:"m1",l:"Merging firm number",v:3,min:1,max:10,step:1},{id:"m2",l:"…with firm number",v:4,min:1,max:10,step:1}],
+info:["Squaring the shares gives large firms a heavy weight. An index near 0 means many small competitors; 10,000 means a monopoly.","It turns 'is this market competitive?' into a number that regulators can apply consistently.","Competition authorities reviewing mergers of airlines, banks, hospitals, telecom and supermarket chains; analysts comparing industries.","Four firms have shares of 40%, 30%, 20% and 10%. HHI = 1600 + 900 + 400 + 100 = <b>3000</b>. If the 20% and the 10% firms merge, HHI = 1600 + 900 + 900 = <b>3400</b>, a rise of 2 × 20 × 10 = 400. US merger guidelines (2023) treat a market above 1,800 as highly concentrated, and a merger that raises it by more than 100 points as presumptively harmful.","Everything depends on how the market is defined (local or national, narrow or broad products)."],
+run:function(v){var s=nums(v.s,"Shares");need(s.length>=2&&s.length<=10,"Enter between 2 and 10 market shares.");need(s.every(function(x){return x>0;}),"Every share must be above 0.");var tot=s.reduce(function(a,b){return a+b;},0),warn=[];if(Math.abs(tot-100)>.01)warn.push("The shares add up to "+N(tot,2)+"%, not 100%. The index is still computed from the numbers you typed (add the missing firms or rescale if needed).");
+ var i=v.m1-1,j=v.m2-1;need(v.m1===Math.floor(v.m1)&&v.m2===Math.floor(v.m2)&&i>=0&&j>=0&&i<s.length&&j<s.length&&i!==j,"Choose two different firm numbers between 1 and "+s.length+".");
+ var H=function(a){return a.reduce(function(t,x){return t+x*x;},0);},h0=H(s),after=s.filter(function(_,k){return k!==i&&k!==j;});after.push(s[i]+s[j]);var h1=H(after),d=2*s[i]*s[j],C1=css("--c1"),C2=css("--c2"),R=css("--red"),K=css("--ink");
+ var lvl=function(h){return h>1800?"highly concentrated":h>1000?"moderately concentrated":"unconcentrated";};
+ var guide=h1>1800&&d>100?"The merged market is above 1,800 and the rise is more than 100 points: under the 2023 guideline mentioned in the guide this would be presumed harmful.":"The merger raises the HHI by "+N(d)+" points"+(h1>1800?" in a market above 1,800.":" and the result is "+(h1>1800?"above":"not above")+" the 1,800 threshold.");
+ var pairs=s.map(function(x,k){return N(x)+"² = "+N(x*x);}).join(" + ");
+ return {kv:[["HHI before",N(h0)],["HHI after the merger",N(h1)],["Change (2 × s<sub>A</sub> × s<sub>B</sub>)",sg(d,0)]],res:["Before: HHI = <b>"+N(h0)+"</b> ("+lvl(h0)+"). After firms "+v.m1+" and "+v.m2+" merge: <b>"+N(h1)+"</b> ("+lvl(h1)+"). "+guide],warn:warn,
+ work:["HHI = "+pairs+" = <b>"+N(h0)+"</b>","Merger of "+N(s[i])+"% and "+N(s[j])+"%: new share "+N(s[i]+s[j])+"%. New HHI = "+after.map(function(x){return N(x)+"²";}).join(" + ")+" = <b>"+N(h1)+"</b>","Shortcut: ΔHHI = 2 × s<sub>A</sub> × s<sub>B</sub> = 2 × "+N(s[i])+" × "+N(s[j])+" = <b>"+N(d)+"</b>, so "+N(h0)+" + "+N(d)+" = "+N(h1),"Scale used in the guide: below 1,000 unconcentrated, 1,000 to 1,800 moderately concentrated, above 1,800 highly concentrated (a market of one firm = 10,000)."],
+ charts:[function(cv){var items=[],cats=[],k=0;s.forEach(function(x,q){cats.push(String.fromCharCode(65+q));items.push({i:q,v:x,c:C1,t:N(x),w:.4});});s.forEach(function(x,q){var merged=(q===i||q===j);if(merged&&q===j)items.push({i:q+.2,v:0,c:C2});});
+  var items2=[];s.forEach(function(x,q){items2.push({i:q-.2,v:x,c:C1,t:"",w:.38});if(q===i)items2.push({i:q+.2,v:s[i]+s[j],c:C2,t:N(s[i]+s[j]),w:.38});else if(q===j)items2.push({i:q+.2,v:0,c:C2,t:"merged",w:.38});else items2.push({i:q+.2,v:x,c:C2,t:"",w:.38});});
+  bars(cv,{title:"Market shares before and after the merger",yl:"Market share (%)",cats:cats,items:items2,legend:[[C1,"before"],[C2,"after"]],lpos:"r"});},
+  function(cv){var ch=chart(cv,{title:"The HHI scale",x:[0,10000],y:[0,3],yt:[],xt:[0,1800,5000,10000],h:210});var x=ch.x;ch.fill([[0,.9],[10000,.9],[10000,2],[0,2]],css("--axis"),.18);ch.seg(1800,.6,1800,2.3,R,null,3);ch.txt(1800,2.55,"1,800: 'highly concentrated'",R,"left",6,0);ch.dot(h0,1.45,C1,8);ch.dot(h1,1.45,C2,8);ch.txt(h0,1.45,"before: "+N(h0),C1,"center",0,-24,true);ch.txt(h1,1.45,"after: "+N(h1),C2,"center",0,26,true);ch.txt(0,.25,"0 = many tiny firms",css("--mut"),"left",4,0);ch.txt(10000,.25,"10,000 = monopoly",css("--mut"),"right",-4,0);}]};}};
+
+build();go();</script></body></html>
